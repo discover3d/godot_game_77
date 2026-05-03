@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://bo815rcqn5x3l"]
+
+[ext_resource type="Texture2D" uid="uid://crqbe2x4i0is4" path="res://art/playerGrey_walk1.png" id="1_j0m01"]
+[ext_resource type="Texture2D" uid="uid://d2rp0wsqbbpk2" path="res://art/playerGrey_walk2.png" id="2_x5rek"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tln4f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j0m01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_x5rek")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vttlv"]
+radius = 27.0
+height = 64.0
+
+[node name="Player" type="Area2D"]
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_tln4f")
+animation = &"up"
+frame = 1
+frame_progress = 0.252049
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_vttlv")

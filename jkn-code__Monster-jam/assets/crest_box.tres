@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://bslm8mpn1gf6q"]
+
+[ext_resource type="Shader" uid="uid://bdrvgutn32twv" path="res://assets/shaders/item.gdshader" id="1_kmswd"]
+[ext_resource type="Texture2D" uid="uid://cvxk0hurv0sln" path="res://assets/textures/medcrest.png" id="2_kic1c"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_kmswd")
+shader_parameter/texture0 = ExtResource("2_kic1c")

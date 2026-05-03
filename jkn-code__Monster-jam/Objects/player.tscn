@@ -1,0 +1,115 @@
+[gd_scene load_steps=7 format=3 uid="uid://irvaaqrcgb2w"]
+
+[ext_resource type="Script" uid="uid://mptciuxjv8tr" path="res://Objects/player.gd" id="1_y0qk3"]
+[ext_resource type="FontFile" uid="uid://c5c23gbxnfa1m" path="res://assets/KZ Supercell-Magic.ttf" id="2_3y5cq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ojbdc"]
+radius = 0.380308
+height = 0.84532
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0qk3"]
+bg_color = Color(1, 1, 1, 0.290196)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2i4gt"]
+font = ExtResource("2_3y5cq")
+font_size = 10
+font_color = Color(0.822322, 0, 0.146634, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3y5cq"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_y0qk3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_ojbdc")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.215952, 0)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="."]
+radius = 0.379905
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Jump vel val" type="Panel" parent="UI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -12.0
+offset_right = 40.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y0qk3")
+
+[node name="Infa" type="Label" parent="UI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -54.0
+offset_right = 83.0
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_2i4gt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Death cover" type="ColorRect" parent="UI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Txt" type="Label" parent="UI/Death cover"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -54.0
+offset_right = 83.0
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Ты умер
+
+Но не попадешь
+в ад!"
+label_settings = SubResource("LabelSettings_2i4gt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_3y5cq")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="area_exited" from="Area3D" to="." method="_on_area_3d_area_exited"]

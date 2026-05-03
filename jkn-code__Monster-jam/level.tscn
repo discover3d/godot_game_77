@@ -1,0 +1,162 @@
+[gd_scene load_steps=26 format=3 uid="uid://b8iaut0qcl1ir"]
+
+[ext_resource type="PackedScene" uid="uid://bnabqspc2mu3k" path="res://assets/Level.glb" id="1_u52ul"]
+[ext_resource type="Shader" uid="uid://b1djpyv4xxykf" path="res://assets/shaders/simple_uv_scroll.gdshader" id="2_vonw3"]
+[ext_resource type="Texture2D" uid="uid://binfvjntm3wag" path="res://assets/textures/Flame1_col.png" id="3_0b4ue"]
+[ext_resource type="Texture2D" uid="uid://blg8vd1qixk1t" path="res://assets/textures/Flame2_col.png" id="4_f2txt"]
+[ext_resource type="Shader" uid="uid://b28q7rhfe754c" path="res://assets/shaders/blinky_light.gdshader" id="5_f2txt"]
+[ext_resource type="Shader" uid="uid://bdrvgutn32twv" path="res://assets/shaders/item.gdshader" id="6_1ainy"]
+[ext_resource type="Material" uid="uid://b0nw0b2b56l1f" path="res://assets/key_box.tres" id="6_i2t4f"]
+[ext_resource type="Texture2D" uid="uid://cvxk0hurv0sln" path="res://assets/textures/medcrest.png" id="8_8cye3"]
+[ext_resource type="Material" uid="uid://bslm8mpn1gf6q" path="res://assets/crest_box.tres" id="9_2orkt"]
+[ext_resource type="Shader" uid="uid://b6ginrinebpqr" path="res://assets/shaders/green_energy.gdshader" id="10_8b0r0"]
+[ext_resource type="Shader" uid="uid://idwqptc6yiw3" path="res://key_pad_interactive.gdshader" id="10_v5j5c"]
+[ext_resource type="Texture2D" uid="uid://cgqvepctijgxy" path="res://assets/Level_key_slot.png" id="11_5pxul"]
+[ext_resource type="Texture2D" uid="uid://c6yfser45stwj" path="res://assets/textures/disp_L1_a.png" id="11_h6smj"]
+[ext_resource type="Material" uid="uid://beitb121nt2bm" path="res://door_lock_interactive_shaded.tres" id="12_5pxul"]
+[ext_resource type="Texture2D" uid="uid://blqdj5sp2jpfj" path="res://assets/textures/disp_L2_a.png" id="12_v5j5c"]
+[ext_resource type="Texture2D" uid="uid://brupb8jkqmx1l" path="res://assets/textures/disp_L3_a.png" id="13_5pxul"]
+
+[sub_resource type="Environment" id="Environment_f2txt"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.699287, 0.494604, 0.0482885, 1)
+reflected_light_source = 1
+tonemap_exposure = 8.44
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.776411, 0.409267, 0.111463, 1)
+fog_density = 0.5015
+fog_sky_affect = 0.0
+fog_depth_curve = 1.99999
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fedht"]
+render_priority = 0
+shader = ExtResource("10_8b0r0")
+shader_parameter/tex0 = ExtResource("11_h6smj")
+shader_parameter/tex1 = ExtResource("12_v5j5c")
+shader_parameter/tex2 = ExtResource("13_5pxul")
+shader_parameter/s0 = 1.0
+shader_parameter/s1 = 0.6
+shader_parameter/s2 = 0.3
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i2t4f"]
+size = Vector2(2, 42)
+orientation = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n6hdu"]
+render_priority = 0
+shader = ExtResource("2_vonw3")
+shader_parameter/texture0 = ExtResource("3_0b4ue")
+shader_parameter/texture1 = ExtResource("4_f2txt")
+shader_parameter/intensity = 1.35
+shader_parameter/speed1 = 0.135
+shader_parameter/speed2 = 0.03
+shader_parameter/speed_drift1 = 0.201
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ainy"]
+render_priority = 0
+shader = ExtResource("2_vonw3")
+shader_parameter/texture0 = ExtResource("3_0b4ue")
+shader_parameter/texture1 = ExtResource("4_f2txt")
+shader_parameter/intensity = 0.13
+shader_parameter/speed1 = 0.004
+shader_parameter/speed2 = 0.038
+shader_parameter/speed_drift1 = -1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oi3di"]
+render_priority = 0
+shader = ExtResource("2_vonw3")
+shader_parameter/texture0 = ExtResource("3_0b4ue")
+shader_parameter/texture1 = ExtResource("4_f2txt")
+shader_parameter/intensity = 0.32
+shader_parameter/speed1 = 0.2
+shader_parameter/speed2 = 0.13
+shader_parameter/speed_drift1 = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f2txt"]
+render_priority = 0
+shader = ExtResource("5_f2txt")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v5j5c"]
+render_priority = 0
+shader = ExtResource("10_v5j5c")
+shader_parameter/t0 = ExtResource("11_5pxul")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_km5ld"]
+render_priority = 0
+shader = ExtResource("6_1ainy")
+shader_parameter/texture0 = ExtResource("8_8cye3")
+
+[node name="Level" instance=ExtResource("1_u52ul")]
+
+[node name="AWorldEnvironment" type="WorldEnvironment" parent="." index="0"]
+environment = SubResource("Environment_f2txt")
+
+[node name="Portal_Energy_Effect" type="MeshInstance3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -81.2882, -16.7508)
+material_override = SubResource("ShaderMaterial_fedht")
+mesh = SubResource("PlaneMesh_i2t4f")
+
+[node name="Solar_Core" parent="." index="2"]
+transform = Transform3D(0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, 0, -126.857, 0)
+material_override = SubResource("ShaderMaterial_n6hdu")
+visibility_range_end = 110.0
+
+[node name="Solar_Corona" parent="." index="6"]
+cast_shadow = 0
+visibility_range_end = 110.13
+surface_material_override/0 = SubResource("ShaderMaterial_1ainy")
+
+[node name="Lava_Platforming_Surface" parent="." index="11"]
+material_override = SubResource("ShaderMaterial_oi3di")
+cast_shadow = 0
+
+[node name="Platforming_Gameplay_Hint" parent="." index="12"]
+transform = Transform3D(13.9631, 0, 0, 0, 9.87339, -9.87339, 0, 9.87339, 9.87339, -15.9346, -39.3617, -201.708)
+material_override = SubResource("ShaderMaterial_f2txt")
+
+[node name="StartingLights" parent="." index="13"]
+visibility_range_end = 61.0
+
+[node name="L1_Lock" parent="." index="21"]
+surface_material_override/0 = SubResource("ShaderMaterial_v5j5c")
+
+[node name="L2_Lock" parent="." index="22"]
+material_override = ExtResource("12_5pxul")
+
+[node name="Key_Platform_Instancer" parent="Key_Platform" index="0"]
+surface_material_override/0 = ExtResource("6_i2t4f")
+
+[node name="Key_Platform_Instancer2" parent="Key_Platform_001" index="0"]
+material_override = SubResource("ShaderMaterial_km5ld")
+surface_material_override/0 = ExtResource("6_i2t4f")
+
+[node name="Key_Platform_Instancer3" parent="Key_Platform_002" index="0"]
+surface_material_override/0 = ExtResource("6_i2t4f")
+
+[node name="Key_Platform_Instancer4" parent="Key_Platform_003" index="0"]
+surface_material_override/0 = ExtResource("6_i2t4f")
+
+[node name="Key_Platform_Instancer5" parent="Key_Platform_004" index="0"]
+surface_material_override/0 = ExtResource("6_i2t4f")
+
+[node name="Med_Platform_Instancer" parent="MedKit_Platform" index="0"]
+surface_material_override/0 = ExtResource("9_2orkt")
+
+[node name="Med_Platform_Instancer2" parent="MedKit_Platform_001" index="0"]
+surface_material_override/0 = ExtResource("9_2orkt")
+
+[node name="Med_Platform_Instancer3" parent="MedKit_Platform_002" index="0"]
+surface_material_override/0 = ExtResource("9_2orkt")
+
+[node name="Med_Platform_Instancer4" parent="MedKit_Platform_003" index="0"]
+surface_material_override/0 = ExtResource("9_2orkt")
+
+[node name="Key_Platform_Instancer6" parent="." index="33"]
+visible = false
+surface_material_override/0 = ExtResource("6_i2t4f")
+
+[node name="Med_Platform_Instancer5" parent="." index="34"]
+visible = false
+surface_material_override/0 = ExtResource("9_2orkt")

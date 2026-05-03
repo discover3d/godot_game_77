@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://beitb121nt2bm"]
+
+[ext_resource type="Shader" uid="uid://idwqptc6yiw3" path="res://key_pad_interactive.gdshader" id="1_1vev7"]
+[ext_resource type="Texture2D" uid="uid://cgqvepctijgxy" path="res://assets/Level_key_slot.png" id="2_x0h3m"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_1vev7")
+shader_parameter/t0 = ExtResource("2_x0h3m")

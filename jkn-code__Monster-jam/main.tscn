@@ -1,0 +1,98 @@
+[gd_scene load_steps=13 format=3 uid="uid://dbpgfva0w2r63"]
+
+[ext_resource type="PackedScene" uid="uid://bagaqv14men0n" path="res://assets/level.blend" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://irvaaqrcgb2w" path="res://Objects/player.tscn" id="2_h2yge"]
+[ext_resource type="Shader" uid="uid://b6ginrinebpqr" path="res://assets/shaders/green_energy.gdshader" id="3_272bh"]
+[ext_resource type="Texture2D" uid="uid://c6yfser45stwj" path="res://assets/textures/disp_L1_a.png" id="4_5vw27"]
+[ext_resource type="Texture2D" uid="uid://blqdj5sp2jpfj" path="res://assets/textures/disp_L2_a.png" id="5_kek77"]
+[ext_resource type="Texture2D" uid="uid://brupb8jkqmx1l" path="res://assets/textures/disp_L3_a.png" id="6_4c57u"]
+[ext_resource type="PackedScene" uid="uid://dxhboek87l2ox" path="res://Objects/door_area.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://dacsx6fc7wo7e" path="res://Objects/key.tscn" id="8_5vw27"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5vw27"]
+size = Vector3(0.0666504, 0.0258179, 0.0957031)
+
+[sub_resource type="Environment" id="Environment_efxa6"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.699287, 0.494604, 0.0482885, 1)
+ambient_light_energy = 0.83
+reflected_light_source = 1
+tonemap_exposure = 3.05
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.776411, 0.409267, 0.111463, 1)
+fog_density = 0.5015
+fog_sky_affect = 0.0
+fog_depth_curve = 1.99999
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dg77c"]
+render_priority = 0
+shader = ExtResource("3_272bh")
+shader_parameter/tex0 = ExtResource("4_5vw27")
+shader_parameter/tex1 = ExtResource("5_kek77")
+shader_parameter/tex2 = ExtResource("6_4c57u")
+shader_parameter/s0 = 1.0
+shader_parameter/s1 = 0.6
+shader_parameter/s2 = 0.3
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ycdy4"]
+size = Vector2(2, 42)
+orientation = 2
+
+[node name="Main" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("2_h2yge")]
+transform = Transform3D(0.71064, 0, -0.703556, 0, 1, 0, 0.703556, 0, 0.71064, 2.3862, -13.6193, -36.3097)
+
+[node name="level" parent="." instance=ExtResource("2_7mycd")]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="level/Lava_Platforming_Surface" index="0" groups=["lava"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="level/Lava_Platforming_Surface/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0134583, 0)
+shape = SubResource("BoxShape3D_5vw27")
+
+[node name="L1_Door" parent="level" index="15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.000135748, 0.886103)
+
+[node name="AWorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_efxa6")
+
+[node name="Portal_Energy_Effect" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.155, 0, 0, 0, 0.155, 0, 0, 0, 0.155, 0, -27.1188, -5.1699)
+material_override = SubResource("ShaderMaterial_dg77c")
+mesh = SubResource("PlaneMesh_ycdy4")
+
+[node name="Door area" parent="." node_paths=PackedStringArray("door_obj") instance=ExtResource("7_272bh")]
+transform = Transform3D(1.765, 0, 0, 0, 1.765, 0, 0, 0, 1.765, 0, -1.9073, 26.6708)
+door_obj = NodePath("../level/L1_Door")
+open_pos = Vector3(0, 0.17, 0.886)
+need_key = "Синий ключ"
+infa_text = "Нужен синий ключ"
+
+[node name="Starter text" parent="." instance=ExtResource("7_272bh")]
+transform = Transform3D(3.945, 0, 0, 0, 3.945, 0, 0, 0, 3.945, -4.33456, -0.915263, 46.0217)
+infa_text = "Вернись в адъ!
+
+Исчадие!"
+
+[node name="Key blue" parent="." instance=ExtResource("8_5vw27")]
+transform = Transform3D(-0.621516, 0, 0.784108, 0, 1, 0, -0.784108, 0, -0.621516, 4.74668, 0.388012, 47.0915)
+color = Color(0, 0.256739, 0.51625, 1)
+key_name = "Синий ключ"
+
+[node name="Door area2" parent="." node_paths=PackedStringArray("door_obj") instance=ExtResource("7_272bh")]
+transform = Transform3D(3.225, 0, 0, 0, 3.225, 0, 0, 0, 3.225, 0.0509032, -15.3461, -23.9803)
+door_obj = NodePath("../level/L2_Door")
+open_pos = Vector3(0, -0.514586, -0.954791)
+need_key = "Красный ключ"
+infa_text = "Нужен красный ключ"
+
+[node name="Key" parent="." instance=ExtResource("8_5vw27")]
+transform = Transform3D(0.900041, 0, -0.436702, 0, 1, 0, 0.436702, 0, 0.900041, -5.34524, -13.7249, -56.8564)
+color = Color(0.786479, 0, 0.0836821, 1)
+key_name = "Красный ключ"
+
+[editable path="level"]

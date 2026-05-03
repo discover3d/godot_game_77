@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://b0nw0b2b56l1f"]
+
+[ext_resource type="Shader" uid="uid://bdrvgutn32twv" path="res://assets/shaders/item.gdshader" id="1_beml7"]
+[ext_resource type="Texture2D" uid="uid://g3p35bxrjasd" path="res://assets/textures/key.png" id="2_q1o88"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_beml7")
+shader_parameter/texture0 = ExtResource("2_q1o88")
